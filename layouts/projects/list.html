@@ -1,0 +1,86 @@
+{{ define "head" }}
+<meta name="description" content="{{ .Description | default (printf "%s of %s" .Title .Site.Title) }}">
+<link rel="stylesheet" href="/css/projects-feature.css" media="all">
+
+<!-- fontawesome -->
+<script defer src="{{ (printf "%sfontawesome-6/all-6.4.2.js" (.Site.Params.staticPath | default "")) | relURL }}"></script>
+{{ end }}
+
+{{ define "title" }}
+{{ .Title }} | {{ .Site.Title }}
+{{ end }}
+
+{{ define "main" }}
+<div class="container pt-5 pb-5" id="projects-feature">
+  <h2 class="projects-heading text-center pb-2">{{ .Title }}</h2>
+  {{ with .Description }}
+  <p class="projects-subheading text-center">{{ . }}</p>
+  {{ end }}
+
+  <div class="projects-strip">
+    {{ range .Paginator.Pages }}
+    <article class="project-row">
+
+      <!-- Image column -->
+      <a class="project-image-link" href="{{ .RelPermalink }}" aria-label="View {{ .Title }}">
+        <div class="project-image-wrap">
+          {{ if .Params.image }}
+          <img
+            class="project-cover-img"
+            src="{{ .Params.image }}"
+            alt="{{ .Title }}"
+            loading="lazy"
+          >
+          {{ else }}
+          <div class="project-no-image">
+            <i class="fas fa-microscope fa-3x"></i>
+          </div>
+          {{ end }}
+        </div>
+      </a>
+
+      <!-- Text column -->
+      <div class="project-info">
+
+        <!-- Tags / badges -->
+        {{ if .Params.tags }}
+        <div class="project-tags">
+          {{ range .Params.tags }}
+          <span class="project-badge">{{ . }}</span>
+          {{ end }}
+        </div>
+        {{ end }}
+
+        <!-- Title -->
+        <h3 class="project-title">
+          <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+        </h3>
+
+        <!-- Summary -->
+        <p class="project-summary">{{ .Summary }}</p>
+
+        <!-- Links -->
+        <div class="project-actions">
+          {{ range .Params.links }}
+          <a class="project-icon-link" href="{{ .url }}" target="_blank" rel="noopener" title="{{ .icon }}">
+            <i class="{{ .icon }}"></i>
+          </a>
+          {{ end }}
+          <a class="project-cta" href="{{ .RelPermalink }}">
+            Read more <i class="fas fa-arrow-right"></i>
+          </a>
+        </div>
+
+      </div>
+    </article>
+    {{ end }}
+  </div>
+
+  <!-- Pagination -->
+  <div class="row justify-content-center mt-4">
+    <div class="col-auto">
+      {{template "_internal/pagination.html" . }}
+    </div>
+  </div>
+</div>
+{{ end }}

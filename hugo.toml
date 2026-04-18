@@ -1,0 +1,275 @@
+baseURL = "https://binglanli.github.io/"
+languageCode = "en-us"
+title = "Binglan Li, Ph.D."
+theme = "hugo-profile"
+paginate = 10
+
+[outputs]
+  home = ["HTML", "RSS", "JSON"]
+
+[markup.goldmark.renderer]
+  unsafe = true
+
+[params]
+  title = "Binglan Li"
+  description = "Computational Biologist | ML/AI for Drug Discovery & Precision Medicine"
+  favicon = "/images/dna_snow_abstract.png"
+  useBootstrapCDN = true
+  animate = true
+
+  [params.navbar]
+    align = "ms-auto"
+    brandName = "Binglan Li"
+    disableSearch = true
+
+    [params.navbar.stickyNavBar]
+      enable = true
+      showOnScrollUp = true
+
+    [params.navbar.menus]
+      disableAbout = true
+      disableExperience = true
+      disableEducation = true
+      disableProjects = true
+      disableAchievements = true
+      disableContact = true
+
+  [params.theme]
+    disableThemeToggle = false
+    defaultTheme = "light"
+
+  [params.font]
+    fontSize = "1.05rem"
+    fontWeight = 400
+
+  [params.color]
+    textColor = "#343a40"
+    secondaryTextColor = "#6c757d"
+    backgroundColor = "#ffffff"
+    primaryColor = "#0d6efd"
+
+  # Hero section
+  [params.hero]
+    enable = true
+    intro = "Hi, I'm"
+    title = "Binglan Li."
+    subtitle = "Bridging genomics and AI for drug discovery and precision medicine."
+    content = "A computational biologist building clinical-grade software and ML methods for precision medicine and drug discovery. Ph.D. in Genomics & Computational Biology from the University of Pennsylvania."
+    image = "/images/headshot.jpg"
+
+    [params.hero.bottomImage]
+      enable = false
+
+    [params.hero.button]
+      enable = true
+      name = "Resume"
+      url = "/resume.pdf"
+      download = false
+      newPage = true
+
+    [[params.hero.socialLinks.fontAwesomeIcons]]
+      icon = "fab fa-github"
+      url = "https://github.com/BinglanLi"
+    [[params.hero.socialLinks.fontAwesomeIcons]]
+      icon = "fab fa-linkedin"
+      url = "https://linkedin.com/in/binglan-li"
+    [[params.hero.socialLinks.fontAwesomeIcons]]
+      icon = "fab fa-x-twitter"
+      url = "https://x.com/victoria_bll"
+    [[params.hero.socialLinks.fontAwesomeIcons]]
+      icon = "fas fa-graduation-cap"
+      url = "https://scholar.google.com/citations?user=xCh4Y5sAAAAJ&hl=en"
+
+  # About section
+  [params.about]
+    enable = true
+    title = "About Me"
+    image = "/images/scientific_illustration.png"
+    content = """
+I'm a computational biologist who builds software and methods that translate genomic discoveries into clinical action. My work spans the full pipeline — from statistical genetics and large-scale biobank analysis, through ML-driven drug repurposing, to clinical software used in pharmacogenomic guidelines worldwide.
+
+Currently a Research Data Scientist at Cedars-Sinai Medical Center, I develop Graph Neural Networks for Alzheimer's disease drug discovery and build agentic AI systems for biomedical knowledge graph construction. I also developed the genomics module for [PharmCAT](https://pharmcat.clinpgx.org/) — the reference tool for pharmacogenomic genotype-to-phenotype translation — and have benchmarked and red-teamed LLMs for clinical pharmacogenomics.
+
+[Read my full story →](/about/)
+"""
+
+    [params.about.skills]
+      enable = true
+      title = "Core expertise:"
+      items = [
+        "Pharmacogenomics",
+        "Precision Medicine",
+        "ML/AI for Drug Discovery",
+        "Biomedical Agentic AI",
+        "Large-Scale Genomic Analysis (UK Biobank, eMERGE, PMBB)",
+        "Statistical Genetics (GWAS, TWAS, PheWAS)",
+        "Python, R, Nextflow, Docker, HPC/Cloud"
+      ]
+
+  # Projects section
+  [params.projects]
+    enable = false
+    title = "Projects"
+
+    [[params.projects.items]]
+      title = "PharmCAT"
+      content = "Open-source clinical software translating patient genotypes into drug-prescribing recommendations. The reference tool for pharmacogenomic annotation cited in CPIC guidelines."
+      image = "/images/projects/pharmcat.png"
+      badges = ["Java", "Python", "Nextflow", "Docker", "Clinical Genomics"]
+
+      [params.projects.items.featured]
+        name = "Website"
+        link = "https://pharmcat.clinpgx.org/"
+      [[params.projects.items.links]]
+        icon = "fab fa-github"
+        url = "https://github.com/PharmGKB/PharmCAT"
+      [[params.projects.items.links]]
+        icon = "fas fa-book"
+        url = "/projects/pharmcat/"
+
+    [[params.projects.items]]
+      title = "PGxQA — LLM Benchmarking for Clinical PGx"
+      content = "A resource for evaluating LLM performance on pharmacogenomic QA tasks. Benchmarked GPT-4o, Gemini Pro 1.5, and Llama 3 with red-teaming for clinical safety."
+      image = "/images/projects/pgxqa.png"
+      badges = ["Python", "LLM APIs", "Evaluation", "Clinical AI"]
+
+      [[params.projects.items.links]]
+        icon = "fas fa-book"
+        url = "/projects/pgxqa-llm-benchmarking/"
+
+    [[params.projects.items]]
+      title = "PhenoPLIER — ML for Drug Repurposing"
+      content = "A computational framework mapping gene-trait associations and drug perturbation data into a common latent space, connecting disease genetics to drug mechanisms."
+      image = "/images/projects/phenoplier.png"
+      badges = ["Python", "scikit-learn", "Multi-omics", "Drug Discovery"]
+
+      [params.projects.items.featured]
+        name = "Paper"
+        link = "https://doi.org/10.1038/s41467-023-41057-4"
+      [[params.projects.items.links]]
+        icon = "fas fa-book"
+        url = "/projects/phenoplier-drug-repurposing/"
+
+  # Experience section
+  [params.experience]
+    enable = true
+    title = "Experience"
+
+    [[params.experience.items]]
+      company = "Cedars-Sinai Medical Center"
+      companyUrl = "https://www.cedars-sinai.org/"
+      [[params.experience.items.jobs]]
+        name = "Research Data Scientist"
+        date = "2024 - Present"
+        content = """
+Developing Graph Neural Network for Alzheimer's Disease drug discovery. Building agentic AI system to automate biomedical knowledge graph construction.
+"""
+
+    [[params.experience.items]]
+      company = "Stanford University"
+      companyUrl = "https://med.stanford.edu/dbds.html"
+      [[params.experience.items.jobs]]
+        name = "Research Data Scientist"
+        date = "2023 - 2024"
+        content = """
+Co-developing PharmCAT clinical software. Benchmarking LLMs for pharmacogenomics. Automating 500K WGS UK Biobank analysis with Nextflow.
+"""
+
+    [[params.experience.items]]
+      company = "Stanford University — Klein Lab"
+      companyUrl = "https://www.clinpgx.org"
+      [[params.experience.items.jobs]]
+        name = "Postdoctoral Scholar"
+        date = "2020 - 2023"
+        content = """
+Built PharmCAT data preprocessor (95% runtime reduction) and validation tool (3,000 hrs → 1 hr). Investigated PGx frequencies across 200K UK Biobank participants.
+"""
+
+    [[params.experience.items]]
+      company = "University of Pennsylvania"
+      companyUrl = "https://www.med.upenn.edu/bgs/genomics-and-computational-biology-gcb.html"
+      [[params.experience.items.jobs]]
+        name = "Ph.D. — Genomics & Computational Biology"
+        date = "2015 - 2020"
+        content = """
+Developed TSA-TWAS framework for tissue-aware gene-trait associations. Multi-ancestry gene-disease landscape across UK Biobank, Penn Medicine, and eMERGE. Advisor: Dr. Marylyn D. Ritchie.
+"""
+
+  # Education section
+  [params.education]
+    enable = true
+    title = "Education"
+
+    [[params.education.items]]
+      title = "Ph.D., Genomics & Computational Biology"
+      date = "2015 - 2020"
+      content = "Thesis: \"Identifying Complex Trait-Related Genes via Regulation-informed Gene-Based Analyses\". Advisor: Dr. Marylyn D. Ritchie"
+      [params.education.items.school]
+        name = "University of Pennsylvania"
+        url = "https://www.med.upenn.edu/bgs/genomics-and-computational-biology-gcb.html"
+
+    [[params.education.items]]
+      title = "B.Sc., Life Sciences"
+      date = "2011 - 2015"
+      [params.education.items.school]
+        name = "Fudan University, Shanghai"
+        url = "https://www.fudan.edu.cn/en/"
+
+  # Contact section
+  [params.contact]
+    enable = true
+    title = "Get in Touch"
+    content = "I'm exploring opportunities in biotech and pharma — if you're working on ML/AI for drug discovery or precision medicine, I'd love to connect."
+    btnName = "Email me"
+    btnLink = "mailto:binglan@alumni.upenn.edu"
+
+  # Footer
+  [params.footer]
+    recentPosts = { enable = false, path = "posts" }
+    socialNetworks = { github = "https://github.com/BinglanLi", linkedin = "https://linkedin.com/in/binglan-li", twitter = "https://x.com/victoria_bll" }
+
+  # List pages
+  [params.listPages]
+    disableFeaturedImage = false
+
+  # Single pages
+  [params.singlePages]
+    [params.singlePages.readTime]
+      enable = true
+      content = "min read"
+    [params.singlePages.scrollprogress]
+      enable = true
+
+  # Terms
+  [params.terms]
+    read = "Read"
+    toc = "Table of Contents"
+    copyright = "Binglan Li"
+    pageNotFound = "Page not found"
+
+# Menus
+[menu]
+  [[menu.main]]
+    identifier = "about"
+    name = "About"
+    title = "My Journey"
+    url = "/about/"
+    weight = 1
+  [[menu.main]]
+    identifier = "projects"
+    name = "Projects"
+    title = "Project Showcase"
+    url = "/projects/"
+    weight = 2
+  [[menu.main]]
+    identifier = "publications"
+    name = "Publications"
+    title = "Selected Publications"
+    url = "/publications/"
+    weight = 3
+  [[menu.main]]
+    identifier = "blog"
+    name = "Blog"
+    title = "Blog Posts"
+    url = "/posts/"
+    weight = 4

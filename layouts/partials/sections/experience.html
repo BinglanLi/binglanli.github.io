@@ -1,0 +1,98 @@
+{{ if .Site.Params.experience.enable | default false }}
+{{- $experience := .Site.Language.Params.experience | default .Site.Params.experience -}}
+<link rel="stylesheet" href="{{ "css/timeline-fix.css" | relURL }}">
+<section id="experience" class="py-5">
+    <div class="container">
+        <h3 class="text-center mb-5">{{ $experience.title | default .Site.Params.experience.title | default (i18n
+            "experience") }}</h3>
+        <div class="row justify-content-center">
+            <div class="col-lg-10 col-xl-8">
+                <div class="timeline-container px-3 pt-4">
+                    {{ range $index, $element := $experience.items | default .Site.Params.experience.items }}
+                    {{ $styleStr := printf "opacity: 0; animation: fadeInTimeline 0.6s ease-out forwards; animation-delay: %.1fs;" (mul $index 0.2) }}
+                    <div class="timeline-item d-flex position-relative mb-5" {{ printf "style=\"%s\"" $styleStr | safeHTMLAttr }}>
+                        <!-- Timeline Line & Dot -->
+                        <div class="timeline-marker d-flex flex-column align-items-center me-4">
+                            <!-- Gradient Dot -->
+                            <div class="timeline-dot shadow-sm"></div>
+                            <!-- Vertical Line (skip for last item if we want, but taking up 100% height is easier) -->
+                            {{ if ne (add $index 1) (len ($experience.items | default $.Site.Params.experience.items))
+                            }}
+                            <div class="timeline-line flex-grow-1 mt-2"></div>
+                            {{ end }}
+                        </div>
+
+                        <!-- Timeline Content Card -->
+                        <div class="timeline-content w-100 pb-3">
+                            <div class="card border-0 shadow-sm rounded-4 timeline-card hover-lift transition-all">
+                                <div class="card-body p-4">
+                                    <!-- Company Header -->
+                                    <div class="d-flex align-items-center justify-content-between mb-3 flex-wrap gap-2">
+                                        <h4 class="card-title fw-bold m-0 text-primary">
+                                            {{ if .companyUrl }}
+                                            <a href="{{ .companyUrl }}" target="_blank"
+                                                class="text-decoration-none timeline-company-link">{{ .company }} <i
+                                                    class="fas fa-external-link-alt ms-1 fs-6"></i></a>
+                                            {{ else }}
+                                            {{ .company }}
+                                            {{ end }}
+                                        </h4>
+                                    </div>
+
+                                    <!-- Jobs loop -->
+                                    {{ range $jobIdx, $job := .jobs }}
+                                    <div class="job-entry {{ if gt $jobIdx 0 }}mt-4 pt-4 border-top{{ end }}">
+                                        <div class="d-flex flex-column flex-md-row justify-content-between mb-3">
+                                            <h5 class="fw-semibold text-color-secondary m-0 d-flex align-items-center">
+                                                {{ $job.name }}
+                                                {{ if $job.info.content }}
+                                                <span class="ms-2 text-muted" data-bs-toggle="tooltip"
+                                                    data-bs-placement="top" title="{{$job.info.content}}">
+                                                    <i class="fas fa-info-circle fa-sm"></i>
+                                                </span>
+                                                {{ end }}
+                                            </h5>
+                                            <span
+                                                class="badge bg-light text-dark shadow-sm align-self-start align-self-md-center fs-6 mt-2 mt-md-0 fw-medium px-3 py-2 rounded-pill timeline-date border">
+                                                <i class="far fa-calendar-alt me-1"></i> {{ $job.date }}
+                                            </span>
+                                        </div>
+
+                                        <div class="job-description text-muted lh-lg">
+                                            {{ $job.content | markdownify}}
+                                        </div>
+
+                                        <!-- Featured Icons if any (from Hugo Profile format) -->
+                                        {{ if $job.featuredItems }}
+                                        <div class="d-flex flex-wrap gap-2 mt-3">
+                                            {{ range $job.featuredItems.fontAwesomeIcons }}
+                                            <a href="{{ .url }}" target="_blank"
+                                                class="btn btn-outline-secondary btn-sm timeline-icon-btn rounded-circle d-flex justify-content-center align-items-center"
+                                                {{ if .tooltip }}title="{{.tooltip}}" data-bs-toggle="tooltip" {{ end }}
+                                                style="width: 36px; height: 36px;">
+                                                <i class="{{ .icon }}"></i>
+                                            </a>
+                                            {{ end }}
+                                            {{ range $job.featuredItems.customIcons }}
+                                            <a href="{{ .url }}" target="_blank"
+                                                class="btn btn-outline-secondary btn-sm timeline-icon-btn rounded-circle d-flex justify-content-center align-items-center p-1"
+                                                {{ if .tooltip }}title="{{.tooltip}}" data-bs-toggle="tooltip" {{ end }}
+                                                style="width: 36px; height: 36px;">
+                                                <img src="{{ .icon }}" class="img-fluid" alt="icon">
+                                            </a>
+                                            {{ end }}
+                                        </div>
+                                        {{ end }}
+                                    </div>
+                                    {{ end }}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    {{ end }}
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{{ end }}
