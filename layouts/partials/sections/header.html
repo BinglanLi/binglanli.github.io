@@ -62,6 +62,55 @@
         font-family: "Playfair Display", serif !important;
     }
 </style>
+<!-- Dev Banner -->
+<div id="dev-banner" role="alert" aria-live="polite" style="
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.0rem;
+    background: linear-gradient(90deg, #40a1f0 0%, #5baef1  50%, #40a1f0 100%);
+    color: #92550a;
+    font-size: 1.5rem;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    padding: 0.5rem 2rem;
+    position: relative;
+    z-index: 9999;
+">
+    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+        stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"
+        style="flex-shrink:0;opacity:0.9;">
+        <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+        <line x1="12" y1="9" x2="12" y2="13" />
+        <line x1="12" y1="17" x2="12.01" y2="17" />
+    </svg>
+    <span>🚧 This site is currently under development — content and layout may change.</span>
+    <button id="dev-banner-close" aria-label="Dismiss banner" onclick="
+        document.getElementById('dev-banner').style.transition='opacity 0.3s';
+        document.getElementById('dev-banner').style.opacity='0';
+        setTimeout(function(){document.getElementById('dev-banner').style.display='none';},300);
+        sessionStorage.setItem('dev-banner-dismissed','1');
+    " style="
+        position: absolute;
+        right: 1rem;
+        top: 50%;
+        transform: translateY(-50%);
+        background: none;
+        border: none;
+        color: #92550a;
+        font-size: 1rem;
+        line-height: 1;
+        cursor: pointer;
+        opacity: 0.75;
+        padding: 0.2rem 0.4rem;
+    ">✕</button>
+</div>
+<script>
+    if (sessionStorage.getItem('dev-banner-dismissed') === '1') {
+        document.getElementById('dev-banner').style.display = 'none';
+    }
+</script>
+
 <!-- Navbar -->
 <header id="profileHeader">
     <nav class="pt-3 navbar navbar-expand-lg {{ if .Site.Params.animate }}animate{{ end }}">
