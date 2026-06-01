@@ -53,8 +53,8 @@ paginate = 10
     enable = true
     intro = "Hi, I'm"
     title = "Binglan Li."
-    subtitle = "Bridging genomics and AI for drug discovery and precision medicine."
-    content = "A computational biologist building clinical-grade software and ML methods for precision medicine and drug discovery. Ph.D. in Genomics & Computational Biology from the University of Pennsylvania."
+    subtitle = "Solution architect for ML/AI in drug discovery and precision medicine."
+    content = "A computational biologist with 8+ years of experience building end-to-end ML/AI pipelines, genomics workflows, and clinical-grade pharmacogenomics tools for precision medicine and drug discovery. Ph.D. in Genomics & Computational Biology from the University of Pennsylvania."
     image = "/images/headshot.jpg"
 
     [params.hero.bottomImage]
@@ -86,9 +86,16 @@ paginate = 10
     title = "About Me"
     image = "/images/scientific_illustration.png"
     content = """
-I'm a computational biologist who builds software and methods that translate genomic discoveries into clinical action. My work spans the full pipeline — from statistical genetics and large-scale biobank analysis, through ML-driven drug repurposing, to clinical software used in pharmacogenomic guidelines worldwide.
+I build ML and AI systems that turn genomic data into drug candidates and clinical decisions — at the scale and rigor demanded by modern medicine.
 
-Currently a Research Data Scientist at Cedars-Sinai Medical Center, I develop Graph Neural Networks for Alzheimer's disease drug discovery and build agentic AI systems for biomedical knowledge graph construction. I also developed the genomics module for [PharmCAT](https://pharmcat.clinpgx.org/) — the reference tool for pharmacogenomic genotype-to-phenotype translation — and have benchmarked and red-teamed LLMs for clinical pharmacogenomics.
+My PhD at Penn focused on statistical learning and large-scale precision medicine. I identified disease-associated genes as potential drug targets by integrating multi-omics data across diverse ancestries and biobanks. To do so, I modeled complex biological relationships after multivariate normal distributions, built regularized predictive models, and designed data-based simulation frameworks. In effect, the same mathematical foundation underlying modern ML, applied to one of biology's hardest problems. That work trained me to think at scale — thousands of traits, millions of variants, heterogeneous data sources — and to build statistical and computational infrastructure to match.
+
+At Stanford, I moved from discovery into deployment. As the lead bioinformatics engineer on PharmCAT, a production-grade clinical tool used worldwide that generates clinical drug dosing recommendations for physicians based on patient genotypes, I built the genomics Python precprocessor that cut runtime by 95% and a validation engine that reduced compute from 3,000 hours to under one hour. I developed a Nextflow pipeline that analyzed next-generation sequencing and chip data of UK Biobank at scale. I also benchmarked and red-teamed GPT-4o, Gemini Pro, and Llama 3 for clinical pharmacogenomics, building one of the first rigorous LLM evaluation frameworks for high-stakes medical use.
+
+Now at Cedars-Sinai, I design and train Graph Neural Networks for Alzheimer's disease drug repurposing, and architect multi-agent AI systems for autonomous biomedical knowledge graph construction. My 2025 Nature Biotechnology paper on agentic AI in biomedical research reflects where I see this field going — and where I'm already building.
+
+What I bring to ML/AI engineering roles is the rare combination of hands-on production experience (clinical tool development), ML experience (GNNs, multi-agent systems, LLM evaluation) and deep domain fluency (end-to-end genomics and precision medicine). I don't just apply ML to biology; I understand the biology well enough to know which problems are worth solving, and I build the systems that solve them at scale.
+
 
 [Read my full story →](/about/)
 """
